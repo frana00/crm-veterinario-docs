@@ -4,11 +4,15 @@
 
 En esta simulación, la clínica empezó junio con $240.000 por cobrar y emitió otros $500.000. Al descontar lo recibido, cerró el mes con **$380.000 pendientes**. Tres comprobantes con pagos parciales explican más de la mitad de ese saldo.
 
-[SQL](cobros.sql) · [Análisis en Python](analisis.ipynb) · [Power BI](Cobros-PowerBI.zip) · [Datos y reglas](#datos-y-reglas) · [English](#english)
+**[Ver dashboard interactivo ↗](https://frana00.github.io/crm-veterinario-docs/)** · [Descargar proyecto Power BI (.zip)](https://github.com/frana00/crm-veterinario-docs/raw/refs/heads/main/Cobros-PowerBI.zip)
 
-![Simulación en CLP. Junio de 2026 cierra con 380.000 pesos pendientes, de los cuales 160.000 corresponden a meses anteriores.](panel.png)
+En el panel web, elige **junio** y filtra por **Pago parcial**. Abre cada comprobante para ver los abonos que explican los $210.000 pendientes en ese grupo. Puedes exportar la selección a CSV.
 
-> **Datos 100 % ficticios.** Creé este ejercicio independiente para ilustrar una decisión de gestión. Las cifras, los identificadores y las fechas son inventados. El gráfico se generó con Python. No es una captura del sistema de producción.
+[SQL](cobros.sql) · [Análisis en Python](analisis.ipynb) · [Datos y reglas](#datos-y-reglas) · [English](#english)
+
+[![Simulación en CLP. Junio de 2026 cierra con 380.000 pesos pendientes, de los cuales 160.000 corresponden a meses anteriores.](panel.png)](https://frana00.github.io/crm-veterinario-docs/)
+
+> **Datos 100 % ficticios.** Creé este ejercicio independiente para ilustrar una decisión de gestión. Las cifras, los identificadores y las fechas son inventados. El panel web es independiente del proyecto de Power BI. Generé la imagen con Python. No es una captura del sistema de producción.
 
 ## Qué revisaría antes del siguiente ciclo de cobro
 
@@ -50,7 +54,7 @@ La primera consulta devuelve los seis [cierres esperados](cierres.csv). La segun
 
 **Python.** Abre [analisis.ipynb](analisis.ipynb) en Jupyter junto a los dos CSV de entrada y el script SQL. El notebook incluye resultados, gráfico y comprobaciones de concordancia entre pandas y SQLite. Probado con Python 3.10, pandas 2.2 y Matplotlib 3.10.
 
-**Power BI.** Descarga y descomprime [Cobros-PowerBI.zip](Cobros-PowerBI.zip). Conserva las carpetas juntas, abre `Cobros.pbip` en Power BI Desktop con soporte para proyectos y pulsa **Actualizar**. Incluye los seis cierres en Power Query, dos gráficos y una tabla. Las medidas de saldo usan el último cierre del período seleccionado. Se validaron los archivos de definición del informe contra esquemas de Microsoft. La apertura en Desktop queda por comprobar.
+**Power BI.** Descarga y descomprime [Cobros-PowerBI.zip](https://github.com/frana00/crm-veterinario-docs/raw/refs/heads/main/Cobros-PowerBI.zip). Conserva las carpetas juntas, abre `Cobros.pbip` en Power BI Desktop con soporte para proyectos y pulsa **Actualizar**. Incluye los seis cierres en Power Query, dos gráficos y una tabla. Las medidas de saldo usan el último cierre del período seleccionado. Se validaron los archivos de definición del informe contra esquemas de Microsoft. La apertura en Desktop queda por comprobar.
 
 ## Datos y reglas
 
@@ -67,11 +71,13 @@ La primera consulta devuelve los seis [cierres esperados](cierres.csv). La segun
 
 ## English
 
+[Explore the web dashboard (Spanish)](https://frana00.github.io/crm-veterinario-docs/) · [Download the Power BI project (.zip)](https://github.com/frana00/crm-veterinario-docs/raw/refs/heads/main/Cobros-PowerBI.zip)
+
 **Veterinary receivables · SQL, Python and Power BI.** I developed a veterinary CRM that tracks billing and partial payments. This independent exercise uses fictional records to distinguish cash received during a month from balances outstanding at month-end.
 
 The simulated clinic collected CLP 360,000 in June, including CLP 80,000 from earlier months. At closing, three partially paid documents accounted for 55.3% of the CLP 380,000 balance. Reviewing only documents with no payments would miss those three balances.
 
-The [SQL script](cobros.sql) runs in memory. The [notebook](analisis.ipynb) independently reproduces all six monthly closes and checks that a July payment does not change June's balance. The [Power BI project](Cobros-PowerBI.zip) uses embedded synthetic aggregates. Desktop rendering is unverified.
+The [SQL script](cobros.sql) runs in memory. The [notebook](analisis.ipynb) independently reproduces all six monthly closes and checks that a July payment does not change June's balance. The [Power BI project](https://github.com/frana00/crm-veterinario-docs/raw/refs/heads/main/Cobros-PowerBI.zip) uses embedded synthetic aggregates. Desktop rendering is unverified.
 
 ---
 
