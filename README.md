@@ -1,5 +1,7 @@
 # VetZoo · Análisis de cobros veterinarios
 
+[![Calidad de datos](https://github.com/frana00/crm-veterinario-docs/actions/workflows/calidad.yml/badge.svg?branch=main)](https://github.com/frana00/crm-veterinario-docs/actions/workflows/calidad.yml) · [Arquitectura y diccionario](docs/guia.md) · [Pruebas](tests/)
+
 **¿Por qué aumentó el saldo pendiente si en junio entraron $360.000?**
 
 En esta simulación, la clínica empezó junio con $240.000 por cobrar y emitió otros $500.000. Al descontar lo recibido, cerró el mes con **$380.000 pendientes**. Tres comprobantes con pagos parciales explican más de la mitad de ese saldo.
