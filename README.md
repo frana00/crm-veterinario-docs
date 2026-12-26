@@ -4,7 +4,7 @@
 
 **¿Por qué aumentó el saldo pendiente si en junio entraron $360.000?**
 
-En esta simulación, la clínica empezó junio con $240.000 por cobrar y emitió otros $500.000. Al descontar lo recibido, cerró el mes con **$380.000 pendientes**. Tres comprobantes con pagos parciales explican más de la mitad de ese saldo.
+Porque emitió más de lo que cobró. En esta simulación, la clínica empezó junio con $240.000 por cobrar y emitió otros $500.000. Al descontar lo recibido, cerró el mes con **$380.000 pendientes**. Tres comprobantes con pagos parciales explican más de la mitad de ese saldo.
 
 **[Ver dashboard interactivo ↗](https://frana00.github.io/crm-veterinario-docs/)** · [Descargar proyecto Power BI (.zip)](https://github.com/frana00/crm-veterinario-docs/raw/refs/heads/main/Cobros-PowerBI.zip)
 
@@ -16,15 +16,21 @@ En el panel web, elige **junio** y filtra por **Pago parcial**. Abre cada compro
 
 > **Datos 100 % ficticios.** Creé este ejercicio independiente para ilustrar una decisión de gestión. Las cifras, los identificadores y las fechas son inventados. El panel web es independiente del proyecto de Power BI. Generé la imagen con Python. No es una captura del sistema de producción.
 
-## Qué revisaría antes del siguiente ciclo de cobro
+## Las preguntas y lo que encontré
 
-| Pregunta | Resultado al 30 de junio | Decisión |
+| Pregunta | Resultado al 30 de junio | Qué haría |
 |---|---:|---|
 | ¿Cuánto falta en documentos con abonos? | $210.000 de $380.000 (55,3 %) | Incluir los tres pagos parciales en la revisión y reclamar solo la diferencia. |
 | ¿Qué parte de la caja proviene de meses anteriores? | $80.000 de $360.000 (22,2 %) | Separar la recuperación de saldos antiguos de los cobros por documentos nuevos. |
 | ¿Cuánto lleva más de 90 días abierto? | $30.000 en un documento | Comprobar las condiciones de pago antes de clasificarlo como vencido. |
 
 **Dos formas de comprobar el cierre.** Del dinero ingresado, $280.000 corresponden a junio y $80.000 a meses anteriores. Por tanto, quedan $220.000 de junio y $160.000 anteriores. Juntos suman los mismos $380.000. El saldo parcial se superpone con ambos grupos y sumarlo otra vez duplicaría deuda.
+
+## Mi conclusión
+
+Antes del siguiente ciclo de cobro empezaría por los tres comprobantes con pagos parciales. Son más de la mitad del saldo y no aparecerían al revisar solo los documentos sin abonos.
+
+**Lo que no puedo afirmar.** Los datos son ficticios, así que no dicen cuánto cobra una clínica real ni qué mejora aporta el CRM. Tampoco hay fechas de vencimiento. La antigüedad se cuenta desde la emisión.
 
 ## Cómo se relaciona con el CRM
 
